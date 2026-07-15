@@ -1,0 +1,23 @@
+#!/bin/sh
+##############################################################################
+# Gradle start up script for UN*X - FIXED VERSION
+# Root cause fix: JVM args passed directly to exec, not via variable expansion
+##############################################################################
+APP_HOME="$(cd "$(dirname "$0")" && pwd)"
+CLASSPATH="$APP_HOME/gradle/wrapper/gradle-wrapper.jar"
+
+warn()  { echo "$*"; }
+die()   { echo; echo "$*"; echo; exit 1; }
+
+if [ -n "$JAVA_HOME" ]; then
+    JAVACMD="$JAVA_HOME/bin/java"
+    [ ! -x "$JAVACMD" ] && die "ERROR: JAVA_HOME invalid: $JAVA_HOME"
+else
+    JAVACMD="java"
+    command -v java >/dev/null 2>&1 || die "ERROR: java not found in PATH"
+fi
+
+[ -f "$CLASSPATH" ] || die "ERROR: gradle-wrapper.jar not found at $CLASSPATH"
+
+# CRITICAL FIX: JVM args hardcoded directly - no variable quoting issues
+exec "$JAVACMD"     -Xmx4096m     -Dfile.encoding=UTF-8     -classpath "$CLASSPATH"     org.gradle.wrapper.GradleWrapperMain     "$@"
